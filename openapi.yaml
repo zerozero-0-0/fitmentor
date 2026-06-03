@@ -1,0 +1,138 @@
+openapi: "3.1.0"
+
+info:
+  title: FitMentor API
+  version: "0.1.0"
+
+servers:
+  - url: http://localhost:8080
+    description: Developing Environment
+
+  - url: https://fitmentor.fly.dev
+    description: Production Environment
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  
+  schemas:
+    Exercise:
+      type: object
+      required:
+        - id
+        - name
+        - muscle_group
+        - equipment
+        - is_cardio
+        - available_weights
+
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        muscle_group:
+          type: string
+        equipment:
+          type: string
+        is_cardio:
+          type: boolean
+        available_weights:
+          type: array
+          items:
+            type: integer
+
+    Set:
+      type: object
+      required:
+        - id
+        - exercise_id
+        - weight_kg
+        - reps
+        - lap_number
+        - order_in_session
+      properties:
+        id:
+          type: integer
+          format: int64
+        exercise_id:
+          type: integer
+          format: int64
+        weight_kg:
+          type: number
+        reps:
+          type: integer
+        lap_number:
+          type: integer
+        order_in_session:
+          type: integer
+
+    Session:
+      type: object
+      required:
+        - id
+        - trained_on
+        - created_at
+
+      properties:
+        id:
+          type: integer
+          format: int64
+        trained_on:
+          type: string
+          format: date
+        created_at:
+          type: string
+          format: date-time
+
+    SessionDetail:
+      allOf:
+        - $ref: '#/components/schemas/Session'
+        - type: object
+          required: [sets]
+          properties:
+            sets:
+              type: array
+              items:
+                $ref: '#/components/schemas/Set'
+
+    CoachSuggestion:
+      type: object
+      required:
+        - suggestion
+
+      properties:
+        suggestion:
+          type: string
+
+    Error:
+      type: object
+      required:
+        - message
+
+      properties:
+        message:
+          type: string
+
+security:
+  - bearerAuth: []
+
+
+paths:
+  /exercises:
+    get:
+      summary: Get exercises list
+      operationId: listExercises
+      responses:
+        "200":
+          description: A list of exercises
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Exercise'
