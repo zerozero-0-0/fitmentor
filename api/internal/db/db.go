@@ -23,10 +23,27 @@ type Session struct {
 	CreatedAt time.Time
 }
 
+type SessionDetail struct {
+	Session
+	Sets []Set
+}
+
+type Set struct {
+	ID             int64
+	SessionID      int64
+	ExerciseID     int64
+	WeightKg       *float64
+	Reps           *int
+	LapNumber      int
+	OrderInSession int
+}
+
 type Store interface {
 	ListExercises(ctx context.Context) ([]Exercise, error)
 	ListSessions(ctx context.Context, googleSub string) ([]Session, error)
 	CreateSession(ctx context.Context, googleSub string, trainedOn time.Time) (*Session, error)
+	GetSession(ctx context.Context, id int64, googleSub string) (*SessionDetail, error)
+	DeleteSession(ctx context.Context, id int64, googleSub string) error
 }
 
 type PostgresStore struct {
