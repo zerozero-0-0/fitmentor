@@ -51,8 +51,6 @@ components:
       required:
         - id
         - exercise_id
-        - weight_kg
-        - reps
         - lap_number
         - order_in_session
       properties:
@@ -100,6 +98,38 @@ components:
               items:
                 $ref: '#/components/schemas/Set'
 
+    CreateSessionRequest:
+      type: object
+      required: [trained_on]
+      properties:
+        trained_on:
+          type: string
+          format: date
+
+    CreateSetRequest:
+      type: object
+      required: [exercise_id, lap_number, order_in_session]
+      properties:
+        exercise_id:
+          type: integer
+          format: int64
+        weight_kg:
+          type: number
+        reps:
+          type: integer
+        lap_number:
+          type: integer
+        order_in_session:
+          type: integer
+
+    UpdateSetRequest:
+      type: object
+      properties:
+        weight_kg:
+          type: number
+        reps:
+          type: integer
+
     CoachSuggestion:
       type: object
       required:
@@ -123,10 +153,42 @@ security:
 
 
 paths:
+  /sessions:
+    get:
+      summary: List sessions
+      operationId: listSessions
+      responses:
+        "200":
+          description: A list of sessions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Session'
+    post:
+      summary: Create a session
+      operationId: createSession
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSessionRequest'
+      responses:
+        "201":
+          description: Created session
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+
+
   /exercises:
     get:
       summary: Get exercises list
       operationId: listExercises
+      security: []
       responses:
         "200":
           description: A list of exercises

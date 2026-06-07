@@ -13,11 +13,29 @@ type UnimplementedHandler struct{}
 
 var _ Handler = UnimplementedHandler{}
 
+// CreateSession implements createSession operation.
+//
+// Create a session.
+//
+// POST /sessions
+func (UnimplementedHandler) CreateSession(ctx context.Context, req *CreateSessionRequest) (r *Session, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // ListExercises implements listExercises operation.
 //
 // Get exercises list.
 //
 // GET /exercises
 func (UnimplementedHandler) ListExercises(ctx context.Context) (r []Exercise, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// ListSessions implements listSessions operation.
+//
+// List sessions.
+//
+// GET /sessions
+func (UnimplementedHandler) ListSessions(ctx context.Context) (r []Session, _ error) {
 	return r, ht.ErrNotImplemented
 }
