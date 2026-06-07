@@ -46,6 +46,23 @@ func (s *CreateSessionRequest) SetTrainedOn(val time.Time) {
 	s.TrainedOn = val
 }
 
+// Ref: #/components/schemas/Error
+type Error struct {
+	Message string `json:"message"`
+}
+
+// GetMessage returns the value of Message.
+func (s *Error) GetMessage() string {
+	return s.Message
+}
+
+// SetMessage sets the value of Message.
+func (s *Error) SetMessage(val string) {
+	s.Message = val
+}
+
+func (*Error) getSessionRes() {}
+
 // Ref: #/components/schemas/Exercise
 type Exercise struct {
 	ID               int64  `json:"id"`
@@ -116,6 +133,98 @@ func (s *Exercise) SetAvailableWeights(val []int) {
 	s.AvailableWeights = val
 }
 
+// NewOptFloat64 returns new OptFloat64 with value set to v.
+func NewOptFloat64(v float64) OptFloat64 {
+	return OptFloat64{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptFloat64 is optional float64.
+type OptFloat64 struct {
+	Value float64
+	Set   bool
+}
+
+// IsSet returns true if OptFloat64 was set.
+func (o OptFloat64) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptFloat64) Reset() {
+	var v float64
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptFloat64) SetTo(v float64) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptFloat64) Get() (v float64, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptFloat64) Or(d float64) float64 {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptInt returns new OptInt with value set to v.
+func NewOptInt(v int) OptInt {
+	return OptInt{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptInt is optional int.
+type OptInt struct {
+	Value int
+	Set   bool
+}
+
+// IsSet returns true if OptInt was set.
+func (o OptInt) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptInt) Reset() {
+	var v int
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptInt) SetTo(v int) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptInt) Get() (v int, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptInt) Or(d int) int {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // Ref: #/components/schemas/Session
 type Session struct {
 	ID        int64     `json:"id"`
@@ -151,4 +260,125 @@ func (s *Session) SetTrainedOn(val time.Time) {
 // SetCreatedAt sets the value of CreatedAt.
 func (s *Session) SetCreatedAt(val time.Time) {
 	s.CreatedAt = val
+}
+
+// Merged schema.
+// Ref: #/components/schemas/SessionDetail
+type SessionDetail struct {
+	ID        int64     `json:"id"`
+	TrainedOn time.Time `json:"trained_on"`
+	CreatedAt time.Time `json:"created_at"`
+	Sets      []Set     `json:"sets"`
+}
+
+// GetID returns the value of ID.
+func (s *SessionDetail) GetID() int64 {
+	return s.ID
+}
+
+// GetTrainedOn returns the value of TrainedOn.
+func (s *SessionDetail) GetTrainedOn() time.Time {
+	return s.TrainedOn
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SessionDetail) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// GetSets returns the value of Sets.
+func (s *SessionDetail) GetSets() []Set {
+	return s.Sets
+}
+
+// SetID sets the value of ID.
+func (s *SessionDetail) SetID(val int64) {
+	s.ID = val
+}
+
+// SetTrainedOn sets the value of TrainedOn.
+func (s *SessionDetail) SetTrainedOn(val time.Time) {
+	s.TrainedOn = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SessionDetail) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+// SetSets sets the value of Sets.
+func (s *SessionDetail) SetSets(val []Set) {
+	s.Sets = val
+}
+
+func (*SessionDetail) getSessionRes() {}
+
+// Ref: #/components/schemas/Set
+type Set struct {
+	ID             int64      `json:"id"`
+	ExerciseID     int64      `json:"exercise_id"`
+	WeightKg       OptFloat64 `json:"weight_kg"`
+	Reps           OptInt     `json:"reps"`
+	LapNumber      int        `json:"lap_number"`
+	OrderInSession int        `json:"order_in_session"`
+}
+
+// GetID returns the value of ID.
+func (s *Set) GetID() int64 {
+	return s.ID
+}
+
+// GetExerciseID returns the value of ExerciseID.
+func (s *Set) GetExerciseID() int64 {
+	return s.ExerciseID
+}
+
+// GetWeightKg returns the value of WeightKg.
+func (s *Set) GetWeightKg() OptFloat64 {
+	return s.WeightKg
+}
+
+// GetReps returns the value of Reps.
+func (s *Set) GetReps() OptInt {
+	return s.Reps
+}
+
+// GetLapNumber returns the value of LapNumber.
+func (s *Set) GetLapNumber() int {
+	return s.LapNumber
+}
+
+// GetOrderInSession returns the value of OrderInSession.
+func (s *Set) GetOrderInSession() int {
+	return s.OrderInSession
+}
+
+// SetID sets the value of ID.
+func (s *Set) SetID(val int64) {
+	s.ID = val
+}
+
+// SetExerciseID sets the value of ExerciseID.
+func (s *Set) SetExerciseID(val int64) {
+	s.ExerciseID = val
+}
+
+// SetWeightKg sets the value of WeightKg.
+func (s *Set) SetWeightKg(val OptFloat64) {
+	s.WeightKg = val
+}
+
+// SetReps sets the value of Reps.
+func (s *Set) SetReps(val OptInt) {
+	s.Reps = val
+}
+
+// SetLapNumber sets the value of LapNumber.
+func (s *Set) SetLapNumber(val int) {
+	s.LapNumber = val
+}
+
+// SetOrderInSession sets the value of OrderInSession.
+func (s *Set) SetOrderInSession(val int) {
+	s.OrderInSession = val
 }

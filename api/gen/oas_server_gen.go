@@ -14,6 +14,12 @@ type Handler interface {
 	//
 	// POST /sessions
 	CreateSession(ctx context.Context, req *CreateSessionRequest) (*Session, error)
+	// GetSession implements getSession operation.
+	//
+	// Get session detail with sets.
+	//
+	// GET /sessions/{id}
+	GetSession(ctx context.Context, params GetSessionParams) (GetSessionRes, error)
 	// ListExercises implements listExercises operation.
 	//
 	// Get exercises list.

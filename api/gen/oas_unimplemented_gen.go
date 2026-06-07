@@ -22,6 +22,15 @@ func (UnimplementedHandler) CreateSession(ctx context.Context, req *CreateSessio
 	return r, ht.ErrNotImplemented
 }
 
+// GetSession implements getSession operation.
+//
+// Get session detail with sets.
+//
+// GET /sessions/{id}
+func (UnimplementedHandler) GetSession(ctx context.Context, params GetSessionParams) (r GetSessionRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // ListExercises implements listExercises operation.
 //
 // Get exercises list.
