@@ -14,6 +14,12 @@ type Handler interface {
 	//
 	// POST /sessions
 	CreateSession(ctx context.Context, req *CreateSessionRequest) (*Session, error)
+	// DeleteSession implements deleteSession operation.
+	//
+	// Delete a session.
+	//
+	// DELETE /sessions/{id}
+	DeleteSession(ctx context.Context, params DeleteSessionParams) error
 	// GetSession implements getSession operation.
 	//
 	// Get session detail with sets.

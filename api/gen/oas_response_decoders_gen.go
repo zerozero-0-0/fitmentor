@@ -55,6 +55,15 @@ func decodeCreateSessionResponse(resp *http.Response) (res *Session, _ error) {
 	return res, validate.UnexpectedStatusCodeWithResponse(resp)
 }
 
+func decodeDeleteSessionResponse(resp *http.Response) (res *DeleteSessionNoContent, _ error) {
+	switch resp.StatusCode {
+	case 204:
+		// Code 204.
+		return &DeleteSessionNoContent{}, nil
+	}
+	return res, validate.UnexpectedStatusCodeWithResponse(resp)
+}
+
 func decodeGetSessionResponse(resp *http.Response) (res GetSessionRes, _ error) {
 	switch resp.StatusCode {
 	case 200:

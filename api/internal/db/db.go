@@ -43,6 +43,7 @@ type Store interface {
 	ListSessions(ctx context.Context, googleSub string) ([]Session, error)
 	CreateSession(ctx context.Context, googleSub string, trainedOn time.Time) (*Session, error)
 	GetSession(ctx context.Context, id int64, googleSub string) (*SessionDetail, error)
+	DeleteSession(ctx context.Context, id int64, googleSub string) error
 }
 
 type PostgresStore struct {

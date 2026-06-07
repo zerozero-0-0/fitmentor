@@ -28,6 +28,14 @@ func (s *PostgresStore) ListSessions(ctx context.Context, googleSub string) ([]S
 	return sessions, nil
 }
 
+func (s *PostgresStore) DeleteSession(ctx context.Context, id int64, googleSub string) error {
+	_, err := s.pool.Exec(ctx, `
+		DELETE FROM sessions
+		WHERE id = $1 AND google_sub = $2
+	`, id, googleSub)
+	return err
+}
+
 func (s *PostgresStore) GetSession(ctx context.Context, id int64, googleSub string) (*SessionDetail, error) {
 	var sess Session
 	err := s.pool.QueryRow(ctx, `

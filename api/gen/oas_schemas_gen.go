@@ -46,6 +46,9 @@ func (s *CreateSessionRequest) SetTrainedOn(val time.Time) {
 	s.TrainedOn = val
 }
 
+// DeleteSessionNoContent is response for DeleteSession operation.
+type DeleteSessionNoContent struct{}
+
 // Ref: #/components/schemas/Error
 type Error struct {
 	Message string `json:"message"`

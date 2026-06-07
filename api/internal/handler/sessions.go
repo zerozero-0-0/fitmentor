@@ -31,6 +31,14 @@ func (h *Handler) ListSessions(ctx context.Context) ([]gen.Session, error) {
 	return result, nil
 }
 
+func (h *Handler) DeleteSession(ctx context.Context, params gen.DeleteSessionParams) error {
+	googleSub, ok := googleSubFromContext(ctx)
+	if !ok {
+		return fmt.Errorf("unauthorized")
+	}
+	return h.store.DeleteSession(ctx, params.ID, googleSub)
+}
+
 func (h *Handler) GetSession(ctx context.Context, params gen.GetSessionParams) (gen.GetSessionRes, error) {
 	googleSub, ok := googleSubFromContext(ctx)
 	if !ok {
