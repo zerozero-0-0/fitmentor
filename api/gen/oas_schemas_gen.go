@@ -2,6 +2,10 @@
 
 package api
 
+import (
+	"time"
+)
+
 type BearerAuth struct {
 	Token string
 	Roles []string
@@ -25,6 +29,21 @@ func (s *BearerAuth) SetToken(val string) {
 // SetRoles sets the value of Roles.
 func (s *BearerAuth) SetRoles(val []string) {
 	s.Roles = val
+}
+
+// Ref: #/components/schemas/CreateSessionRequest
+type CreateSessionRequest struct {
+	TrainedOn time.Time `json:"trained_on"`
+}
+
+// GetTrainedOn returns the value of TrainedOn.
+func (s *CreateSessionRequest) GetTrainedOn() time.Time {
+	return s.TrainedOn
+}
+
+// SetTrainedOn sets the value of TrainedOn.
+func (s *CreateSessionRequest) SetTrainedOn(val time.Time) {
+	s.TrainedOn = val
 }
 
 // Ref: #/components/schemas/Exercise
@@ -95,4 +114,41 @@ func (s *Exercise) SetIsCardio(val bool) {
 // SetAvailableWeights sets the value of AvailableWeights.
 func (s *Exercise) SetAvailableWeights(val []int) {
 	s.AvailableWeights = val
+}
+
+// Ref: #/components/schemas/Session
+type Session struct {
+	ID        int64     `json:"id"`
+	TrainedOn time.Time `json:"trained_on"`
+	CreatedAt time.Time `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *Session) GetID() int64 {
+	return s.ID
+}
+
+// GetTrainedOn returns the value of TrainedOn.
+func (s *Session) GetTrainedOn() time.Time {
+	return s.TrainedOn
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *Session) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *Session) SetID(val int64) {
+	s.ID = val
+}
+
+// SetTrainedOn sets the value of TrainedOn.
+func (s *Session) SetTrainedOn(val time.Time) {
+	s.TrainedOn = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *Session) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
 }

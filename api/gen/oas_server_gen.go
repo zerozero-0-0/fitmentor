@@ -8,12 +8,24 @@ import (
 
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
+	// CreateSession implements createSession operation.
+	//
+	// Create a session.
+	//
+	// POST /sessions
+	CreateSession(ctx context.Context, req *CreateSessionRequest) (*Session, error)
 	// ListExercises implements listExercises operation.
 	//
 	// Get exercises list.
 	//
 	// GET /exercises
 	ListExercises(ctx context.Context) ([]Exercise, error)
+	// ListSessions implements listSessions operation.
+	//
+	// List sessions.
+	//
+	// GET /sessions
+	ListSessions(ctx context.Context) ([]Session, error)
 }
 
 // Server implements http server based on OpenAPI v3 specification and

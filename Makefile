@@ -14,3 +14,6 @@ migrate-status:
 migrate-create:
 	@read -p "name: " name; \
 	goose -dir db/migrations create $$name sql
+
+gen:
+	cd ~/dev/fitmentor/api && ogen --target gen --clean ../openapi.yaml

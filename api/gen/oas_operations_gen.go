@@ -6,5 +6,7 @@ package api
 type OperationName = string
 
 const (
+	CreateSessionOperation OperationName = "CreateSession"
 	ListExercisesOperation OperationName = "ListExercises"
+	ListSessionsOperation  OperationName = "ListSessions"
 )
