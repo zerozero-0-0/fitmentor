@@ -12,4 +12,5 @@ const (
 	GetSessionOperation    OperationName = "GetSession"
 	ListExercisesOperation OperationName = "ListExercises"
 	ListSessionsOperation  OperationName = "ListSessions"
+	UpdateSetOperation     OperationName = "UpdateSet"
 )

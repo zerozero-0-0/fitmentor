@@ -39,6 +39,7 @@ var operationRolesBearerAuth = map[string][]string{
 	DeleteSessionOperation: []string{},
 	GetSessionOperation:    []string{},
 	ListSessionsOperation:  []string{},
+	UpdateSetOperation:     []string{},
 }
 
 // GetRolesForBearerAuth returns the required roles for the given operation.

@@ -444,3 +444,29 @@ func (s *Set) SetLapNumber(val int) {
 func (s *Set) SetOrderInSession(val int) {
 	s.OrderInSession = val
 }
+
+// Ref: #/components/schemas/UpdateSetRequest
+type UpdateSetRequest struct {
+	WeightKg OptFloat64 `json:"weight_kg"`
+	Reps     OptInt     `json:"reps"`
+}
+
+// GetWeightKg returns the value of WeightKg.
+func (s *UpdateSetRequest) GetWeightKg() OptFloat64 {
+	return s.WeightKg
+}
+
+// GetReps returns the value of Reps.
+func (s *UpdateSetRequest) GetReps() OptInt {
+	return s.Reps
+}
+
+// SetWeightKg sets the value of WeightKg.
+func (s *UpdateSetRequest) SetWeightKg(val OptFloat64) {
+	s.WeightKg = val
+}
+
+// SetReps sets the value of Reps.
+func (s *UpdateSetRequest) SetReps(val OptInt) {
+	s.Reps = val
+}

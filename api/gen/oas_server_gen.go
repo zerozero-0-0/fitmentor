@@ -44,6 +44,12 @@ type Handler interface {
 	//
 	// GET /sessions
 	ListSessions(ctx context.Context) ([]Session, error)
+	// UpdateSet implements updateSet operation.
+	//
+	// Update a set.
+	//
+	// PUT /sessions/{id}/sets/{set_id}
+	UpdateSet(ctx context.Context, req *UpdateSetRequest, params UpdateSetParams) (*Set, error)
 }
 
 // Server implements http server based on OpenAPI v3 specification and

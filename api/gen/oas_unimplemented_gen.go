@@ -66,3 +66,12 @@ func (UnimplementedHandler) ListExercises(ctx context.Context) (r []Exercise, _ 
 func (UnimplementedHandler) ListSessions(ctx context.Context) (r []Session, _ error) {
 	return r, ht.ErrNotImplemented
 }
+
+// UpdateSet implements updateSet operation.
+//
+// Update a set.
+//
+// PUT /sessions/{id}/sets/{set_id}
+func (UnimplementedHandler) UpdateSet(ctx context.Context, req *UpdateSetRequest, params UpdateSetParams) (r *Set, _ error) {
+	return r, ht.ErrNotImplemented
+}

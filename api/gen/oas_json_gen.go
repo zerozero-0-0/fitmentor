@@ -1098,3 +1098,83 @@ func (s *Set) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
+
+// Encode implements json.Marshaler.
+func (s *UpdateSetRequest) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateSetRequest) encodeFields(e *jx.Encoder) {
+	{
+		if s.WeightKg.Set {
+			e.FieldStart("weight_kg")
+			s.WeightKg.Encode(e)
+		}
+	}
+	{
+		if s.Reps.Set {
+			e.FieldStart("reps")
+			s.Reps.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfUpdateSetRequest = [2]string{
+	0: "weight_kg",
+	1: "reps",
+}
+
+// Decode decodes UpdateSetRequest from json.
+func (s *UpdateSetRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateSetRequest to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "weight_kg":
+			if err := func() error {
+				s.WeightKg.Reset()
+				if err := s.WeightKg.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"weight_kg\"")
+			}
+		case "reps":
+			if err := func() error {
+				s.Reps.Reset()
+				if err := s.Reps.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"reps\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateSetRequest")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateSetRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateSetRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
