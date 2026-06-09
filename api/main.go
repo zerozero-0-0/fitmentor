@@ -42,17 +42,6 @@ func main() {
 		port = "8080"
 	}
 
-	// r := chi.NewRouter()
-	// r.Use(middleware.Logger)
-	// r.Use(middleware.Recoverer)
-
-	// r.Get("/health", func(w http.ResponseWriter, r *http.Request) {
-	// 	w.WriteHeader(http.StatusOK)
-	// 	fmt.Fprintln(w, "ok")
-	// })
-
-	// log.Printf("server running on :%s", port)
-	// log.Fatal(http.ListenAndServe(":"+port, r))
 	log.Printf("server running on :%s", port)
 	log.Fatal(http.ListenAndServe(":"+port, srv))
 }
