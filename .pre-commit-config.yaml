@@ -1,18 +1,30 @@
 repos:
   - repo: local
     hooks:
-      - id: frontend-biome-check
-        name: Frontend Biome Check
-        entry: bash -c "cd frontend && pnpm check"
+      - id: go-fmt
+        name: Go Format
+        entry: gofmt -l -w
+        language: system
+        types: [go]
+
+      - id: go-lint
+        name: Go Lint
+        entry: bash -c "cd api && golangci-lint run ./..."
+        language: system
+        types: [go]
+        pass_filenames: false
+
+      - id: mobile-biome
+        name: Mobile Biome
+        entry: bash -c "cd mobile && pnpm biome check --write --unsafe"
         language: system
         types: [file]
-        files: ^frontend/
+        files: ^mobile/
         pass_filenames: false
-        
-      - id: backend-ty-and-ruff-check
-        name: Backend Ty and Ruff Check
-        entry: bash -c "cd backend && uv run ruff check && uv run ty check"
+
+      - id: sqlfluff-fix
+        name: SQLFluff Fix
+        entry: sqlfluff fix
         language: system
-        types: [file]
-        files: ^backend/
-        pass_filenames: false
+        types: [sql]
+        files: ^db/migrations/
