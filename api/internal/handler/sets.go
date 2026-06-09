@@ -7,6 +7,20 @@ import (
 	gen "github.com/zerozero-0-0/fitmentor/api/gen"
 )
 
+func (h *Handler) DeleteSet(ctx context.Context, params gen.DeleteSetParams) error {
+	googleSub, ok := googleSubFromContext(ctx)
+	if !ok {
+		return fmt.Errorf("unauthorized")
+	}
+
+	session, err := h.store.GetSession(ctx, params.ID, googleSub)
+	if err != nil {
+		return err
+	}
+
+	return h.store.DeleteSet(ctx, params.SetID, session.ID)
+}
+
 func (h *Handler) UpdateSet(ctx context.Context, req *gen.UpdateSetRequest, params gen.UpdateSetParams) (*gen.Set, error) {
 	googleSub, ok := googleSubFromContext(ctx)
 	if !ok {

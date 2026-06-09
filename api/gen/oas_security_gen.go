@@ -37,6 +37,7 @@ var operationRolesBearerAuth = map[string][]string{
 	CreateSessionOperation: []string{},
 	CreateSetOperation:     []string{},
 	DeleteSessionOperation: []string{},
+	DeleteSetOperation:     []string{},
 	GetSessionOperation:    []string{},
 	ListSessionsOperation:  []string{},
 	UpdateSetOperation:     []string{},

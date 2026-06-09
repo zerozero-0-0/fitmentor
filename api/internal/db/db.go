@@ -46,6 +46,7 @@ type Store interface {
 	DeleteSession(ctx context.Context, id int64, googleSub string) error
 	CreateSet(ctx context.Context, sessionID int64, exerciseID int64, weightKg *float64, reps *int, lapNumber int, orderInSession int) (*Set, error)
 	UpdateSet(ctx context.Context, setID int64, sessionID int64, weightKg *float64, reps *int) (*Set, error)
+	DeleteSet(ctx context.Context, setID int64, sessionID int64) error
 }
 
 type PostgresStore struct {

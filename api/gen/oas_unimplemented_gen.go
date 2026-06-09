@@ -40,6 +40,15 @@ func (UnimplementedHandler) DeleteSession(ctx context.Context, params DeleteSess
 	return ht.ErrNotImplemented
 }
 
+// DeleteSet implements deleteSet operation.
+//
+// Delete a set.
+//
+// DELETE /sessions/{id}/sets/{set_id}
+func (UnimplementedHandler) DeleteSet(ctx context.Context, params DeleteSetParams) error {
+	return ht.ErrNotImplemented
+}
+
 // GetSession implements getSession operation.
 //
 // Get session detail with sets.

@@ -26,6 +26,12 @@ type Handler interface {
 	//
 	// DELETE /sessions/{id}
 	DeleteSession(ctx context.Context, params DeleteSessionParams) error
+	// DeleteSet implements deleteSet operation.
+	//
+	// Delete a set.
+	//
+	// DELETE /sessions/{id}/sets/{set_id}
+	DeleteSet(ctx context.Context, params DeleteSetParams) error
 	// GetSession implements getSession operation.
 	//
 	// Get session detail with sets.

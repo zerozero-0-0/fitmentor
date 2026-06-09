@@ -2,6 +2,14 @@ package db
 
 import "context"
 
+func (s *PostgresStore) DeleteSet(ctx context.Context, setID int64, sessionID int64) error {
+	_, err := s.pool.Exec(ctx, `
+		DELETE FROM sets
+		WHERE id = $1 AND session_id = $2
+	`, setID, sessionID)
+	return err
+}
+
 func (s *PostgresStore) UpdateSet(ctx context.Context, setID int64, sessionID int64, weightKg *float64, reps *int) (*Set, error) {
 	var st Set
 	err := s.pool.QueryRow(ctx, `

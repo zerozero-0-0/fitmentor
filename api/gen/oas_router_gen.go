@@ -22,8 +22,9 @@ var (
 	rn4AllowedHeaders = map[string]string{
 		"POST": "Authorization,Content-Type",
 	}
-	rn8AllowedHeaders = map[string]string{
-		"PUT": "Authorization,Content-Type",
+	rn6AllowedHeaders = map[string]string{
+		"DELETE": "Authorization",
+		"PUT":    "Authorization,Content-Type",
 	}
 )
 
@@ -214,6 +215,11 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 							if len(elem) == 0 {
 								// Leaf node.
 								switch r.Method {
+								case "DELETE":
+									s.handleDeleteSetRequest([2]string{
+										args[0],
+										args[1],
+									}, elemIsEscaped, w, r)
 								case "PUT":
 									s.handleUpdateSetRequest([2]string{
 										args[0],
@@ -221,8 +227,8 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 									}, elemIsEscaped, w, r)
 								default:
 									s.notAllowed(w, r, notAllowedParams{
-										allowedMethods: "PUT",
-										allowedHeaders: rn8AllowedHeaders,
+										allowedMethods: "DELETE,PUT",
+										allowedHeaders: rn6AllowedHeaders,
 										acceptPost:     "",
 										acceptPatch:    "",
 									})
@@ -481,6 +487,15 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 							if len(elem) == 0 {
 								// Leaf node.
 								switch method {
+								case "DELETE":
+									r.name = DeleteSetOperation
+									r.summary = "Delete a set"
+									r.operationID = "deleteSet"
+									r.operationGroup = ""
+									r.pathPattern = "/sessions/{id}/sets/{set_id}"
+									r.args = args
+									r.count = 2
+									return r, true
 								case "PUT":
 									r.name = UpdateSetOperation
 									r.summary = "Update a set"

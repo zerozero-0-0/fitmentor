@@ -108,6 +108,9 @@ func (s *CreateSetRequest) SetOrderInSession(val int) {
 // DeleteSessionNoContent is response for DeleteSession operation.
 type DeleteSessionNoContent struct{}
 
+// DeleteSetNoContent is response for DeleteSet operation.
+type DeleteSetNoContent struct{}
+
 // Ref: #/components/schemas/Error
 type Error struct {
 	Message string `json:"message"`
