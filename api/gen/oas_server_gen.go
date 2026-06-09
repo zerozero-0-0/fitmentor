@@ -14,6 +14,12 @@ type Handler interface {
 	//
 	// POST /sessions
 	CreateSession(ctx context.Context, req *CreateSessionRequest) (*Session, error)
+	// CreateSet implements createSet operation.
+	//
+	// Add a set to a session.
+	//
+	// POST /sessions/{id}/sets
+	CreateSet(ctx context.Context, req *CreateSetRequest, params CreateSetParams) (*Set, error)
 	// DeleteSession implements deleteSession operation.
 	//
 	// Delete a session.

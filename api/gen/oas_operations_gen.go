@@ -7,6 +7,7 @@ type OperationName = string
 
 const (
 	CreateSessionOperation OperationName = "CreateSession"
+	CreateSetOperation     OperationName = "CreateSet"
 	DeleteSessionOperation OperationName = "DeleteSession"
 	GetSessionOperation    OperationName = "GetSession"
 	ListExercisesOperation OperationName = "ListExercises"

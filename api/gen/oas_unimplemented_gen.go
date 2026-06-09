@@ -22,6 +22,15 @@ func (UnimplementedHandler) CreateSession(ctx context.Context, req *CreateSessio
 	return r, ht.ErrNotImplemented
 }
 
+// CreateSet implements createSet operation.
+//
+// Add a set to a session.
+//
+// POST /sessions/{id}/sets
+func (UnimplementedHandler) CreateSet(ctx context.Context, req *CreateSetRequest, params CreateSetParams) (r *Set, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // DeleteSession implements deleteSession operation.
 //
 // Delete a session.

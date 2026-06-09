@@ -46,6 +46,65 @@ func (s *CreateSessionRequest) SetTrainedOn(val time.Time) {
 	s.TrainedOn = val
 }
 
+// Ref: #/components/schemas/CreateSetRequest
+type CreateSetRequest struct {
+	ExerciseID     int64      `json:"exercise_id"`
+	WeightKg       OptFloat64 `json:"weight_kg"`
+	Reps           OptInt     `json:"reps"`
+	LapNumber      int        `json:"lap_number"`
+	OrderInSession int        `json:"order_in_session"`
+}
+
+// GetExerciseID returns the value of ExerciseID.
+func (s *CreateSetRequest) GetExerciseID() int64 {
+	return s.ExerciseID
+}
+
+// GetWeightKg returns the value of WeightKg.
+func (s *CreateSetRequest) GetWeightKg() OptFloat64 {
+	return s.WeightKg
+}
+
+// GetReps returns the value of Reps.
+func (s *CreateSetRequest) GetReps() OptInt {
+	return s.Reps
+}
+
+// GetLapNumber returns the value of LapNumber.
+func (s *CreateSetRequest) GetLapNumber() int {
+	return s.LapNumber
+}
+
+// GetOrderInSession returns the value of OrderInSession.
+func (s *CreateSetRequest) GetOrderInSession() int {
+	return s.OrderInSession
+}
+
+// SetExerciseID sets the value of ExerciseID.
+func (s *CreateSetRequest) SetExerciseID(val int64) {
+	s.ExerciseID = val
+}
+
+// SetWeightKg sets the value of WeightKg.
+func (s *CreateSetRequest) SetWeightKg(val OptFloat64) {
+	s.WeightKg = val
+}
+
+// SetReps sets the value of Reps.
+func (s *CreateSetRequest) SetReps(val OptInt) {
+	s.Reps = val
+}
+
+// SetLapNumber sets the value of LapNumber.
+func (s *CreateSetRequest) SetLapNumber(val int) {
+	s.LapNumber = val
+}
+
+// SetOrderInSession sets the value of OrderInSession.
+func (s *CreateSetRequest) SetOrderInSession(val int) {
+	s.OrderInSession = val
+}
+
 // DeleteSessionNoContent is response for DeleteSession operation.
 type DeleteSessionNoContent struct{}
 

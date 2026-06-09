@@ -222,6 +222,31 @@ paths:
         "204":
           description: Deleted
 
+  /sessions/{id}/sets:
+    post:
+      summary: Add a set to a session
+      operationId: createSet
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSetRequest'
+      responses:
+        "201":
+          description: Created set
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Set'
+
   /exercises:
     get:
       summary: Get exercises list
