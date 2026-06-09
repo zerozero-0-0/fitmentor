@@ -10,6 +10,10 @@ import (
 	"github.com/zerozero-0-0/fitmentor/api/internal/db"
 )
 
+type contextKey string
+
+const googleSubKey contextKey = "google_sub"
+
 type Handler struct {
 	store          db.Store
 	googleClientID string
@@ -29,15 +33,14 @@ func (h *Handler) HandleBearerAuth(ctx context.Context, _ gen.OperationName, t g
 		return ctx, fmt.Errorf("unauthorized")
 	}
 
-	sub, ok := payload.Claims["sub"].(string)
-	if !ok || sub == "" {
+	if payload.Subject == "" {
 		return ctx, fmt.Errorf("unauthorized")
 	}
 
-	return context.WithValue(ctx, "google_sub", sub), nil
+	return context.WithValue(ctx, googleSubKey, payload.Subject), nil
 }
 
 func googleSubFromContext(ctx context.Context) (string, bool) {
-	sub, ok := ctx.Value("google_sub").(string)
+	sub, ok := ctx.Value(googleSubKey).(string)
 	return sub, ok
 }
