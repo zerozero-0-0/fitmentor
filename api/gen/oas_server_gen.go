@@ -14,12 +14,24 @@ type Handler interface {
 	//
 	// POST /sessions
 	CreateSession(ctx context.Context, req *CreateSessionRequest) (*Session, error)
+	// CreateSet implements createSet operation.
+	//
+	// Add a set to a session.
+	//
+	// POST /sessions/{id}/sets
+	CreateSet(ctx context.Context, req *CreateSetRequest, params CreateSetParams) (*Set, error)
 	// DeleteSession implements deleteSession operation.
 	//
 	// Delete a session.
 	//
 	// DELETE /sessions/{id}
 	DeleteSession(ctx context.Context, params DeleteSessionParams) error
+	// DeleteSet implements deleteSet operation.
+	//
+	// Delete a set.
+	//
+	// DELETE /sessions/{id}/sets/{set_id}
+	DeleteSet(ctx context.Context, params DeleteSetParams) error
 	// GetSession implements getSession operation.
 	//
 	// Get session detail with sets.
@@ -38,6 +50,12 @@ type Handler interface {
 	//
 	// GET /sessions
 	ListSessions(ctx context.Context) ([]Session, error)
+	// UpdateSet implements updateSet operation.
+	//
+	// Update a set.
+	//
+	// PUT /sessions/{id}/sets/{set_id}
+	UpdateSet(ctx context.Context, req *UpdateSetRequest, params UpdateSetParams) (*Set, error)
 }
 
 // Server implements http server based on OpenAPI v3 specification and

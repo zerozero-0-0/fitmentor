@@ -222,7 +222,83 @@ paths:
         "204":
           description: Deleted
 
+  /sessions/{id}/sets:
+    post:
+      summary: Add a set to a session
+      operationId: createSet
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSetRequest'
+      responses:
+        "201":
+          description: Created set
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Set'
+
+  /sessions/{id}/sets/{set_id}:
+    delete:
+      summary: Delete a set
+      operationId: deleteSet
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: set_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "204":
+          description: Deleted
+    put:
+      summary: Update a set
+      operationId: updateSet
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: set_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSetRequest'
+      responses:
+        "200":
+          description: Updated set
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Set'
+
   /exercises:
+
     get:
       summary: Get exercises list
       operationId: listExercises

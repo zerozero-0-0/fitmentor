@@ -22,12 +22,30 @@ func (UnimplementedHandler) CreateSession(ctx context.Context, req *CreateSessio
 	return r, ht.ErrNotImplemented
 }
 
+// CreateSet implements createSet operation.
+//
+// Add a set to a session.
+//
+// POST /sessions/{id}/sets
+func (UnimplementedHandler) CreateSet(ctx context.Context, req *CreateSetRequest, params CreateSetParams) (r *Set, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // DeleteSession implements deleteSession operation.
 //
 // Delete a session.
 //
 // DELETE /sessions/{id}
 func (UnimplementedHandler) DeleteSession(ctx context.Context, params DeleteSessionParams) error {
+	return ht.ErrNotImplemented
+}
+
+// DeleteSet implements deleteSet operation.
+//
+// Delete a set.
+//
+// DELETE /sessions/{id}/sets/{set_id}
+func (UnimplementedHandler) DeleteSet(ctx context.Context, params DeleteSetParams) error {
 	return ht.ErrNotImplemented
 }
 
@@ -55,5 +73,14 @@ func (UnimplementedHandler) ListExercises(ctx context.Context) (r []Exercise, _ 
 //
 // GET /sessions
 func (UnimplementedHandler) ListSessions(ctx context.Context) (r []Session, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// UpdateSet implements updateSet operation.
+//
+// Update a set.
+//
+// PUT /sessions/{id}/sets/{set_id}
+func (UnimplementedHandler) UpdateSet(ctx context.Context, req *UpdateSetRequest, params UpdateSetParams) (r *Set, _ error) {
 	return r, ht.ErrNotImplemented
 }
