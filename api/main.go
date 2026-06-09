@@ -23,8 +23,13 @@ func main() {
 	}
 	defer pool.Close()
 
+	googleClientID := os.Getenv("GOOGLE_CLIENT_ID")
+	if googleClientID == "" {
+		log.Fatal("GOOGLE_CLIENT_ID is not set")
+	}
+
 	store := db.NewPostgresStore(pool)
-	h := handler.NewHandler(store)
+	h := handler.NewHandler(store, googleClientID)
 
 	srv, err := gen.NewServer(h, h)
 	if err != nil {
@@ -37,17 +42,6 @@ func main() {
 		port = "8080"
 	}
 
-	// r := chi.NewRouter()
-	// r.Use(middleware.Logger)
-	// r.Use(middleware.Recoverer)
-
-	// r.Get("/health", func(w http.ResponseWriter, r *http.Request) {
-	// 	w.WriteHeader(http.StatusOK)
-	// 	fmt.Fprintln(w, "ok")
-	// })
-
-	// log.Printf("server running on :%s", port)
-	// log.Fatal(http.ListenAndServe(":"+port, r))
 	log.Printf("server running on :%s", port)
 	log.Fatal(http.ListenAndServe(":"+port, srv))
 }
