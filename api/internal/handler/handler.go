@@ -3,7 +3,6 @@ package handler
 import (
 	"context"
 	"fmt"
-	"os"
 
 	"google.golang.org/api/idtoken"
 
@@ -12,11 +11,12 @@ import (
 )
 
 type Handler struct {
-	store db.Store
+	store          db.Store
+	googleClientID string
 }
 
-func NewHandler(store db.Store) *Handler {
-	return &Handler{store: store}
+func NewHandler(store db.Store, googleClientID string) *Handler {
+	return &Handler{store: store, googleClientID: googleClientID}
 }
 
 func (h *Handler) HandleBearerAuth(ctx context.Context, _ gen.OperationName, t gen.BearerAuth) (context.Context, error) {
@@ -24,8 +24,7 @@ func (h *Handler) HandleBearerAuth(ctx context.Context, _ gen.OperationName, t g
 		return ctx, fmt.Errorf("unauthorized")
 	}
 
-	clientID := os.Getenv("GOOGLE_CLIENT_ID")
-	payload, err := idtoken.Validate(ctx, t.Token, clientID)
+	payload, err := idtoken.Validate(ctx, t.Token, h.googleClientID)
 	if err != nil {
 		return ctx, fmt.Errorf("unauthorized")
 	}

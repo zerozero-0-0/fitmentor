@@ -23,8 +23,13 @@ func main() {
 	}
 	defer pool.Close()
 
+	googleClientID := os.Getenv("GOOGLE_CLIENT_ID")
+	if googleClientID == "" {
+		log.Fatal("GOOGLE_CLIENT_ID is not set")
+	}
+
 	store := db.NewPostgresStore(pool)
-	h := handler.NewHandler(store)
+	h := handler.NewHandler(store, googleClientID)
 
 	srv, err := gen.NewServer(h, h)
 	if err != nil {
