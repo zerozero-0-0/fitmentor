@@ -2,9 +2,13 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
+	"strconv"
+	"time"
+
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/joho/godotenv"
 	gen "github.com/zerozero-0-0/fitmentor/api/gen"
@@ -36,12 +40,24 @@ func main() {
 		log.Fatalf("failed to create server: %v", err)
 	}
 
-	port := os.Getenv("PORT")
-
-	if port == "" {
-		port = "8080"
+	portStr := os.Getenv("PORT")
+	if portStr == "" {
+		portStr = "8080"
+	}
+	portNum, err := strconv.Atoi(portStr)
+	if err != nil || portNum < 1 || portNum > 65535 {
+		log.Fatal("invalid PORT value")
 	}
 
-	log.Printf("server running on :%s", port)
-	log.Fatal(http.ListenAndServe(":"+port, srv))
+	addr := fmt.Sprintf(":%d", portNum)
+	server := &http.Server{
+		Addr:         addr,
+		Handler:      srv,
+		ReadTimeout:  15 * time.Second,
+		WriteTimeout: 15 * time.Second,
+		IdleTimeout:  60 * time.Second,
+	}
+
+	log.Printf("server running on %s", addr)
+	log.Fatal(server.ListenAndServe())
 }
