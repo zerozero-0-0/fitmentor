@@ -14,7 +14,7 @@ func (s *PostgresStore) UpdateSet(ctx context.Context, setID int64, sessionID in
 	var st Set
 	err := s.pool.QueryRow(ctx, `
 		UPDATE sets
-		SET weight_kg = $1, reps = $2
+		SET weight_kg = COALESCE($1, weight_kg), reps = COALESCE($2, reps)
 		WHERE id = $3 AND session_id = $4
 		RETURNING id, session_id, exercise_id, weight_kg, reps, lap_number, order_in_session
 	`, weightKg, reps, setID, sessionID).Scan(
