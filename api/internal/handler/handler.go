@@ -3,6 +3,9 @@ package handler
 import (
 	"context"
 	"fmt"
+	"os"
+
+	"google.golang.org/api/idtoken"
 
 	gen "github.com/zerozero-0-0/fitmentor/api/gen"
 	"github.com/zerozero-0-0/fitmentor/api/internal/db"
@@ -20,7 +23,19 @@ func (h *Handler) HandleBearerAuth(ctx context.Context, _ gen.OperationName, t g
 	if t.Token == "" {
 		return ctx, fmt.Errorf("unauthorized")
 	}
-	return context.WithValue(ctx, "google_sub", t.Token), nil
+
+	clientID := os.Getenv("GOOGLE_CLIENT_ID")
+	payload, err := idtoken.Validate(ctx, t.Token, clientID)
+	if err != nil {
+		return ctx, fmt.Errorf("unauthorized")
+	}
+
+	sub, ok := payload.Claims["sub"].(string)
+	if !ok || sub == "" {
+		return ctx, fmt.Errorf("unauthorized")
+	}
+
+	return context.WithValue(ctx, "google_sub", sub), nil
 }
 
 func googleSubFromContext(ctx context.Context) (string, bool) {
